@@ -4,11 +4,21 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import threading
 import os
+import sys
 from datetime import datetime
 
 
 REG_PATH = r"Software\Hypergryph\Arknights"
-BACKUP_DIR = os.path.join(os.path.dirname(__file__), "backup")
+
+# 获取程序所在目录（支持打包后的exe）
+if getattr(sys, 'frozen', False):
+    # 如果是打包后的exe
+    APP_DIR = os.path.dirname(sys.executable)
+else:
+    # 如果是Python脚本
+    APP_DIR = os.path.dirname(os.path.abspath(__file__))
+
+BACKUP_DIR = os.path.join(APP_DIR, "backup")
 
 # 按键名称中文映射
 KEY_NAMES_CN = {
